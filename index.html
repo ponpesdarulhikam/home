@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعهد الاسلامي السلفى دارالحكم • SantriAI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                        diwani: ['"Aref Ruqaa"', 'serif'],
+                    },
+                    colors: {
+                        emerald: { 850: '#053e2f', 925: '#03291f', 950: '#021c15' },
+                        gold: { 450: '#ffd873', 550: '#ffb84d' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .islamic-pattern-light {
+            background-color: #f7f5ec;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.035'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l8.66-15H21.34L30 60zM0 30l15-8.66v17.32L0 30zm60 0l-15-8.66v17.32L60 30zM15 15l10.6 3.54L22.06 29.14 15 15zm30 0l-10.6 3.54 3.54 10.6L45 15zM15 45l10.6-3.54-3.54-10.6L15 45zm30 0l-10.6-3.54 3.54-10.6L45 45z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .islamic-pattern-dark {
+            background-color: #091512;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.04'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l8.66-15H21.34L30 60zM0 30l15-8.66v17.32L0 30zm60 0l-15-8.66v17.32L60 30zM15 15l10.6 3.54L22.06 29.14 15 15zm30 0l-10.6 3.54 3.54 10.6L45 15zM15 45l10.6-3.54-3.54-10.6L15 45zm30 0l-10.6-3.54 3.54-10.6L45 45z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.6); }
+
+        .markdown-body { overflow-wrap: anywhere; word-break: break-word; }
+        .markdown-body pre, .markdown-body table { max-width: 100%; overflow-x: auto; display: block; border-radius: 0.5rem; }
+        .markdown-body p { margin-bottom: 0.75rem; line-height: 1.75; }
+        .markdown-body blockquote { border-left: 3px solid #D97706; background-color: rgba(217, 119, 6, 0.06); padding: 0.75rem 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 0.85rem 0; font-style: italic; }
+        .arabic-text, .markdown-body p[dir="rtl"] { font-family: 'Amiri', serif; font-size: 1.45rem; line-height: 2.2; direction: rtl; text-align: right; display: block; margin: 0.65rem 0; padding: 0.75rem 1rem; background: rgba(6, 78, 59, 0.04); border-right: 3px solid #047857; border-radius: 0.5rem 0 0 0.5rem; }
+        .dark .arabic-text, .dark .markdown-body p[dir="rtl"] { background: rgba(16, 185, 129, 0.08); border-right-color: #10B981; }
+
+        .app-viewport { height: 100vh; height: 100dvh; }
+        @media (max-width: 768px) {
+            #chat-input, #santridarulhikam-ai textarea { font-size: 16px !important; }
+        }
+
+        /* Widget Klasik */
+        #santridarulhikam-ai { --green: #075b43; --deep: #063d30; --gold: #ffd873; --cream: #f7f5ec; width: 100%; max-width: 960px; margin: 0 auto; color: #24372f; }
+        #santridarulhikam-ai * { box-sizing: border-box; }
+        #santridarulhikam-ai .sdh-box { border: 1px solid #d9dfd2; border-radius: 20px; overflow: hidden; background: var(--cream); box-shadow: 0 12px 35px rgba(6, 61, 48, 0.1); }
+        .dark #santridarulhikam-ai .sdh-box { border-color: #065f46; background: #0c201b; color: #e7e5e4; }
+        #santridarulhikam-ai .sdh-header { background: linear-gradient(135deg, #063d30, #087052); color: white; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--gold); }
+        #santridarulhikam-ai .sdh-brand { display: flex; align-items: center; gap: 12px; }
+        #santridarulhikam-ai .sdh-logo { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 25px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        #santridarulhikam-ai .sdh-logo img { width: 100%; height: 100%; object-fit: cover; }
+        #santridarulhikam-ai .sdh-title { font-size: 17px; font-weight: 700; }
+        #santridarulhikam-ai .sdh-subtitle { font-size: 12px; color: #eadbb2; margin-top: 2px; }
+        #santridarulhikam-ai .sdh-status { font-size: 11px; color: #b9f5d0; margin-top: 3px; }
+        #santridarulhikam-ai .sdh-new { border: 1px solid var(--gold); background: rgba(255, 255, 255, 0.08); color: white; padding: 9px 13px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 12px; white-space: nowrap; transition: background 0.2s; }
+        #santridarulhikam-ai .sdh-new:hover { background: rgba(217, 182, 111, 0.2); }
+        #santridarulhikam-ai .sdh-decoration { text-align: center; padding: 8px; background: #f0ead8; color: #9a7837; letter-spacing: 5px; font-size: 13px; }
+        .dark #santridarulhikam-ai .sdh-decoration { background: #072920; color: #ffd873; }
+        #santridarulhikam-ai .sdh-messages { height: 440px; overflow-y: auto; padding: 18px; background: radial-gradient(circle at 10% 10%, rgba(217, 182, 111, 0.12), transparent 30%), #f8f7f0; }
+        .dark #santridarulhikam-ai .sdh-messages { background: #091814; }
+        #santridarulhikam-ai .sdh-welcome { text-align: center; padding: 40px 15px 30px; }
+        #santridarulhikam-ai .sdh-welcome-icon { width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #075b43, #063d30); border: 3px solid var(--gold); color: #f4d78e; font-size: 34px; overflow: hidden; }
+        #santridarulhikam-ai .sdh-welcome-icon img { width: 100%; height: 100%; object-fit: cover; }
+        #santridarulhikam-ai .sdh-welcome h2 { color: var(--deep); font-size: 21px; font-weight: 700; margin: 0 0 10px; }
+        .dark #santridarulhikam-ai .sdh-welcome h2 { color: #ffe9a8; }
+        #santridarulhikam-ai .sdh-welcome p { color: #69796e; font-size: 13.5px; line-height: 1.7; max-width: 520px; margin: auto; }
+        .dark #santridarulhikam-ai .sdh-welcome p { color: #a7f3d0; }
+        #santridarulhikam-ai .sdh-quote { margin-top: 18px; color: #9a7837; font-family: 'Amiri', serif; font-size: 21px; font-weight: bold; }
+        .dark #santridarulhikam-ai .sdh-quote { color: #ffe9a8; }
+        #santridarulhikam-ai .sdh-msg { display: flex; margin: 14px 0; }
+        #santridarulhikam-ai .sdh-msg.user { justify-content: flex-end; }
+        #santridarulhikam-ai .sdh-bubble { max-width: 85%; padding: 12px 15px; border-radius: 15px; background: white; border: 1px solid #e2e5d9; font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+        .dark #santridarulhikam-ai .sdh-bubble { background: #0e241e; border-color: #065f46; color: #f5f5f4; }
+        #santridarulhikam-ai .sdh-msg.user .sdh-bubble { background: #075b43; color: white; border-color: #075b43; white-space: pre-wrap; }
+        #santridarulhikam-ai .sdh-footer { background: white; padding: 12px 14px; border-top: 1px solid #e4e1d5; }
+        .dark #santridarulhikam-ai .sdh-footer { background: #0c201b; border-top-color: #065f46; }
+        #santridarulhikam-ai .sdh-input-area { display: flex; gap: 10px; align-items: flex-end; border: 1px solid #cdd9ce; border-radius: 14px; padding: 8px; background: #fbfcf8; }
+        .dark #santridarulhikam-ai .sdh-input-area { background: #091814; border-color: #065f46; }
+        #santridarulhikam-ai textarea { flex: 1; min-width: 0; min-height: 42px; max-height: 120px; resize: none; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; padding: 9px 6px; font-size: 14px; color: inherit; }
+        #santridarulhikam-ai .sdh-send { border: 0; border-radius: 11px; background: linear-gradient(135deg, #087052, #063d30); color: #ffe9a8; width: 42px; height: 42px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+        #santridarulhikam-ai button:disabled { opacity: 0.5; cursor: not-allowed; }
+        #santridarulhikam-ai .sdh-hint { text-align: center; font-size: 11px; color: #8b958b; margin-top: 8px; }
+
+        /* Tombol Aksi AI */
+        .ai-actions-menu { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(156, 163, 175, 0.25); flex-wrap: wrap; }
+        .ai-action-btn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; font-size: 11.5px; font-weight: 500; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); color: #374151; border: 1px solid #d1d5db; cursor: pointer; transition: all 0.2s ease; }
+        .dark .ai-action-btn { background-color: rgba(14, 36, 30, 0.85); color: #d1d5db; border-color: #065f46; }
+        .ai-action-btn:hover { background-color: #075b43; color: #ffffff; border-color: #075b43; }
+        .dark .ai-action-btn:hover { background-color: #10b981; color: #021c15; border-color: #10b981; }
+
+        /* Kartu Blok Kode */
+        .ai-code-card { margin: 12px 0; border-radius: 12px; overflow: hidden; border: 1px solid #1f2937; background: #10251e; color: #e8f5ed; }
+        .ai-code-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: #063d30; border-bottom: 1px solid rgba(217, 182, 111, 0.35); }
+        .ai-code-lang { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #ffe9a8; letter-spacing: 0.04em; }
+        .ai-code-actions { display: flex; align-items: center; gap: 6px; }
+        .ai-code-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid rgba(217, 182, 111, 0.45); background: rgba(255, 255, 255, 0.08); color: #f7f5ec; cursor: pointer; transition: all 0.15s ease; }
+        .ai-code-btn:hover { background: #ffd873; color: #021c15; border-color: #ffd873; }
+        .ai-code-pre { margin: 0; padding: 14px; background: #10251e; color: #e8f5ed; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; line-height: 1.6; white-space: pre; tab-size: 2; }
+
+        /* Error + Coba Lagi */
+        .ai-error-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .dark .ai-error-box { background: rgba(127, 29, 29, 0.35); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+        .ai-retry-btn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 8px; border: none; background: #dc2626; color: #ffffff; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.15s ease; }
+        .ai-retry-btn:hover:not(:disabled) { background: #b91c1c; }
+        .ai-retry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .ai-answer-content code { background:rgba(6,78,59,.09); padding:2px 5px; border-radius:4px; }
+        .ai-answer-content table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; }
+        .ai-answer-content th,.ai-answer-content td { border:1px solid #b8c8bc; padding:7px 9px; }
+        .dark .ai-answer-content code { background:rgba(16,185,129,.16); }
+
+        /* Halaman Menu Santri (iframe full-area) */
+        .santri-page {
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            height: calc(100dvh - 3.5rem) !important;
+            width: 100% !important;
+            position: relative;
+        }
+        .santri-page.active { display: flex !important; flex-direction: column !important; }
+        .santri-page-frame {
+            width: 100% !important;
+            height: 100% !important;
+            border: 0 !important;
+            display: block !important;
+            flex: 1 1 auto;
+        }
+        .santri-page-float {
+            position: absolute; top: 12px; right: 14px; z-index: 20;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .santri-page-float .btn-buka-tab {
+            background: #087052; color: #fff; border: 1px solid #ffd873;
+            padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: 0 4px 12px rgba(8,112,82,.3);
+        }
+        .santri-page-float .btn-buka-tab:hover { background: #063d30; }
+        .santri-page-float .btn-kembali {
+            background: #fff; color: #1f2937; border: 1px solid #d1d5db;
+            padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        }
+        .dark .santri-page-float .btn-kembali { background: #0c201b; color: #e7e5e4; border-color: #065f46; }
+        .santri-page-empty {
+            max-width: 480px; margin: auto; padding: 32px 24px; text-align: center;
+            border: 1px dashed #cbd5e1; border-radius: 16px; background: #f8fafc;
+        }
+        .dark .santri-page-empty { background: #0c201b; border-color: #065f46; color: #e7e5e4; }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-stone-800 dark:text-stone-100 bg-[#f7f5ec] dark:bg-[#091512] transition-colors duration-200 overflow-hidden app-viewport flex flex-col">
+
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden md:hidden transition-opacity"></div>
+
+    <div class="flex-1 flex overflow-hidden relative">
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-[285px] bg-[#042f24] dark:bg-[#032018] text-stone-100 flex flex-col border-r border-emerald-800/60 transition-all duration-300 ease-in-out -translate-x-full md:translate-x-0 shrink-0 select-none">
+            <div class="p-4 flex items-center justify-between border-b border-emerald-800/50">
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="startNewChat()">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 p-0.5 shadow-md flex items-center justify-center border border-[#ffd873]/50 overflow-hidden">
+                        <img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-base tracking-tight text-white">SantriAI</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ffd873]/20 text-[#ffe9a8] border border-[#ffd873]/30">Darul Hikam</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-300/80 font-medium">Asisten AI Islami</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" title="Tutup Sidebar" class="p-2 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-800/60 transition-colors">
+                    <i data-lucide="panel-left-close" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-3 space-y-2.5">
+                <button onclick="startNewChat()" class="btn-shine w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#087052] to-[#063d30] hover:from-emerald-600 hover:to-emerald-700 text-white font-medium text-sm shadow-sm border border-[#ffd873]/40 transition-all group">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4 text-[#ffe9a8] group-hover:rotate-90 transition-transform duration-200"></i>
+                        + Chat Baru
+                    </span>
+                    <span class="text-[11px] text-emerald-200/80 bg-emerald-950/50 px-1.5 py-0.5 rounded">Ctrl+K</span>
+                </button>
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-emerald-400/70 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-chats" oninput="filterChatHistory(this.value)" placeholder="Cari riwayat obrolan..." class="w-full bg-emerald-950/60 border border-emerald-800/70 focus:border-[#ffd873]/70 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-100 placeholder-emerald-400/60 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-3 py-1 space-y-5">
+                <div>
+                    <div class="px-2 mb-1.5 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80">Majelis & Fitur Santri</span>
+                    </div>
+                    <div class="space-y-1" id="santri-modes-list">
+                        <!-- Menu diisi oleh JS dari SANTRI_PAGES -->
+                    </div>
+                </div>
+
+                <div id="history-section">
+                    <div class="px-2 mb-1.5 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80">Hari Ini</span>
+                    </div>
+                    <div id="history-today" class="space-y-1 mb-4"></div>
+                    <div class="px-2 mb-1.5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400/80">Sebelumnya</span>
+                    </div>
+                    <div id="history-week" class="space-y-1"></div>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-emerald-800/60 bg-emerald-950/40 space-y-2">
+                <div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-800/60 flex items-center justify-between text-[11px]">
+                    <span id="sidebar-ai-status" class="text-[#b9f5d0] font-medium truncate">● Gemini AI Online</span>
+                    <span class="text-[#ffd873] font-arabic">۞</span>
+                </div>
+                <div class="relative">
+                    <button onclick="toggleProfileMenu()" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-emerald-800/60 transition-colors">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ffd873] to-amber-300 text-emerald-950 font-bold text-sm flex items-center justify-center shrink-0">SD</div>
+                            <div class="text-left truncate">
+                                <p class="text-xs font-semibold text-white truncate">Santri Darul Hikam</p>
+                                <p class="text-[11px] text-emerald-300/80 truncate">Asisten AI Progresif</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevrons-up-down" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    </button>
+                    <div id="profile-popover" class="hidden absolute bottom-full left-0 right-0 mb-2 bg-[#063f30] border border-emerald-700/80 rounded-xl shadow-xl p-1.5 text-xs space-y-1 z-50">
+                        <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-emerald-800/80 text-stone-100 transition-colors">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="moon" id="theme-icon" class="w-4 h-4 text-[#ffe9a8]"></i>
+                                <span id="theme-label">Mode Gelap (Dark)</span>
+                            </span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-900 text-emerald-300">Ubah</span>
+                        </button>
+                        <button onclick="clearAllHistory()" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-emerald-800/80 text-rose-300 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span>Hapus Semua Riwayat</span>
+                        </button>
+                        <button onclick="openInfoModal()" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-emerald-800/80 text-stone-100 transition-colors">
+                            <i data-lucide="landmark" class="w-4 h-4 text-[#ffe9a8]"></i>
+                            <span>Tentang Darul Hikam</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN AREA -->
+        <main id="main-area" class="flex-1 flex flex-col h-full min-w-0 islamic-pattern-light dark:islamic-pattern-dark relative transition-colors duration-200">
+            <header class="h-14 px-4 border-b border-stone-200/80 dark:border-emerald-900/60 bg-white/85 dark:bg-[#091512]/85 backdrop-blur-md flex items-center justify-between sticky top-0 z-20 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button id="open-sidebar-btn" onclick="toggleSidebar()" title="Buka/Tutup Sidebar" class="p-2 rounded-xl text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-emerald-900/50 transition-colors shrink-0">
+                        <i data-lucide="panel-left-open" class="w-5 h-5"></i>
+                    </button>
+                    <div id="active-mode-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/80 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs font-medium border border-emerald-200 dark:border-emerald-700/60 shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        <span id="active-mode-text">Umum</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleSantriClassicMode()" id="header-widget-toggle" title="Beralih Tampilan Widget Klasik" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-emerald-800 bg-white dark:bg-emerald-950/60 hover:bg-stone-50 dark:hover:bg-emerald-900/60 text-xs font-medium text-emerald-900 dark:text-[#ffe9a8] transition-colors">
+                        <div class="w-4 h-4 rounded-full overflow-hidden inline-block align-middle">
+                            <img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover">
+                        </div>
+                        <span class="hidden sm:inline" id="widget-toggle-label">Widget Klasik</span>
+                    </button>
+                    <button onclick="shareCurrentChat()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-emerald-800 bg-white dark:bg-emerald-950/60 hover:bg-stone-50 dark:hover:bg-emerald-900/60 text-xs font-medium text-stone-700 dark:text-stone-200 transition-colors">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5 text-emerald-700 dark:text-amber-400"></i>
+                        <span class="hidden md:inline">Bagikan</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN CHAT VIEW -->
+            <div id="main-chatgpt-view" class="flex-1 flex flex-col overflow-hidden">
+                <div id="chat-scroll-container" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+                    <div id="welcome-screen" class="max-w-3xl mx-auto text-center py-8 sm:py-16">
+                        <center><img src="https://www.image2url.com/r2/default/files/1797132195875-db083e00-0936-419f-90ba-aaee273de865.png" alt="Kaligrafi Arab gaya Dewani المعهد الاسلامي السلفى دارالحكم" style="max-width: 50%; height: auto;" /></center>
+                        <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-[#087052] to-[#063d30] p-1 border-2 border-[#ffd873]/60 shadow-xl overflow-hidden">
+                            <img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-[#063d30] dark:text-[#ffe9a8] mb-2">Assalamu'alaikum, Santri!</h1>
+                        <p class="font-arabic text-2xl text-[#9a7837] dark:text-[#ffe9a8] mb-4">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                        <p class="text-sm sm:text-base text-stone-600 dark:text-emerald-200/80 max-w-xl mx-auto leading-relaxed">
+                            Saya SantriAI Darul Hikam — siap membantu Anda belajar <strong>fiqih, tahfidz, bahasa Arab, sains</strong>, dan menyusun <strong>khutbah</strong>.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 max-w-2xl mx-auto text-left">
+                            <button onclick="sendSuggestedPrompt('Jelaskan rukun Islam dan dalilnya dari Al-Qur\'an')" class="p-3 rounded-xl bg-white/80 dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800 hover:border-[#ffd873] dark:hover:border-[#ffd873] transition-all text-xs sm:text-sm text-stone-700 dark:text-emerald-100">
+                                <div class="font-semibold text-[#063d30] dark:text-[#ffe9a8] mb-1">📖 Rukun Islam</div>
+                                <div class="text-stone-500 dark:text-emerald-300/70">Dalil & penjelasan lengkap</div>
+                            </button>
+                            <button onclick="sendSuggestedPrompt('Bagaimana hukum tajwid mad thabi\'i dan contohnya?')" class="p-3 rounded-xl bg-white/80 dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800 hover:border-[#ffd873] dark:hover:border-[#ffd873] transition-all text-xs sm:text-sm text-stone-700 dark:text-emerald-100">
+                                <div class="font-semibold text-[#063d30] dark:text-[#ffe9a8] mb-1">🕌 Hukum Tajwid</div>
+                                <div class="text-stone-500 dark:text-emerald-300/70">Mad thabi'i & contohnya</div>
+                            </button>
+                            <button onclick="sendSuggestedPrompt('Buatkan teks khutbah Jumat singkat tentang sabar')" class="p-3 rounded-xl bg-white/80 dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800 hover:border-[#ffd873] dark:hover:border-[#ffd873] transition-all text-xs sm:text-sm text-stone-700 dark:text-emerald-100">
+                                <div class="font-semibold text-[#063d30] dark:text-[#ffe9a8] mb-1">🎤 Teks Khutbah</div>
+                                <div class="text-stone-500 dark:text-emerald-300/70">Khutbah Jumat tentang sabar</div>
+                            </button>
+                            <button onclick="sendSuggestedPrompt('Terjemahkan dan i\'rab kalimat: ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ')" class="p-3 rounded-xl bg-white/80 dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800 hover:border-[#ffd873] dark:hover:border-[#ffd873] transition-all text-xs sm:text-sm text-stone-700 dark:text-emerald-100">
+                                <div class="font-semibold text-[#063d30] dark:text-[#ffe9a8] mb-1">📝 Nahwu Shorof</div>
+                                <div class="text-stone-500 dark:text-emerald-300/70">I'rab & terjemah Arab</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="messages-list" class="max-w-3xl mx-auto space-y-4 hidden"></div>
+                </div>
+
+                <!-- INPUT AREA -->
+                <div class="px-3 sm:px-6 pb-3 sm:pb-5 pt-2 bg-gradient-to-t from-[#f7f5ec] dark:from-[#091512] to-transparent shrink-0">
+                    <div class="w-full">
+                        <div id="attachment-preview" class="hidden mb-2 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 text-xs text-amber-800 dark:text-amber-200 w-fit">
+                            <i data-lucide="paperclip" class="w-3 h-3"></i>
+                            <span id="attachment-name" class="truncate max-w-[200px]"></span>
+                            <button onclick="removeAttachment()" class="text-rose-500 hover:text-rose-700"><i data-lucide="x" class="w-3 h-3"></i></button>
+                        </div>
+
+                        <div class="bg-white dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800 rounded-2xl shadow-sm focus-within:border-[#087052] dark:focus-within:border-[#ffd873] transition-colors">
+                            <textarea id="chat-input" oninput="autoResizeTextarea(this)" onkeydown="handleInputKeydown(event)"
+                                placeholder="Tanya apa saja seputar ilmu agama, sains, atau tulis karya..."
+                                rows="1"
+                                class="w-full px-4 pt-3 pb-2 bg-transparent border-0 outline-none resize-none text-sm sm:text-[15px] text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-emerald-400/60 max-h-40 min-h-[44px]"></textarea>
+
+                            <div class="flex items-center justify-between gap-1 px-2 pb-2 pt-1">
+                                <div class="flex items-center gap-1">
+                                    <input type="file" id="hidden-file-input" class="hidden"
+                                           accept="image/*,.pdf,.doc,.docx,.txt"
+                                           onchange="handleFileUpload(this)">
+                                    <button type="button" onclick="document.getElementById('hidden-file-input').click()"
+                                        title="Upload file (gambar/PDF/dokumen)"
+                                        class="p-2 rounded-xl text-stone-500 dark:text-emerald-300 hover:bg-stone-100 dark:hover:bg-emerald-900/50 hover:text-[#087052] dark:hover:text-[#ffe9a8] transition-colors">
+                                        <i data-lucide="paperclip" class="w-4 h-4"></i>
+                                    </button>
+
+                                    <button type="button" onclick="toggleVoiceSimulation()" id="mic-btn"
+                                        title="Input suara (Web Speech API)"
+                                        class="p-2 rounded-xl text-stone-500 dark:text-emerald-300 hover:bg-stone-100 dark:hover:bg-emerald-900/50 hover:text-[#087052] dark:hover:text-[#ffe9a8] transition-colors">
+                                        <i data-lucide="mic" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <span id="char-counter" class="text-[10px] text-stone-400 dark:text-emerald-400/60 hidden sm:inline">0 / 2.000</span>
+                                    <button id="send-btn" onclick="handleSendMessage()"
+                                        class="btn-shine flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#087052] to-[#063d30] text-white text-xs font-semibold hover:from-emerald-600 hover:to-emerald-700 transition-all disabled:opacity-50 shadow-sm border border-[#ffd873]/40">
+                                        <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+                                        <span>Kirim</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-[10px] sm:text-[11px] text-stone-400 dark:text-emerald-400/50 mt-2">
+                            SantriAI dapat membuat kesalahan. Selalu verifikasi dengan guru atau kitab rujukan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLASSIC WIDGET VIEW -->
+            <div id="santridarulhikam-classic-view" class="hidden flex-1 overflow-y-auto p-4">
+                <div id="santridarulhikam-ai">
+                    <div class="sdh-box">
+                        <div class="sdh-header">
+                            <div class="sdh-brand">
+                                <div class="sdh-logo">
+                                    <img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo">
+                                </div>
+                                <div>
+                                    <div class="sdh-title">Santri Darul Hikam AI</div>
+                                    <div class="sdh-subtitle">Asisten AI Islami</div>
+                                    <div class="sdh-status" id="sdh-status">● Gemini AI Online</div>
+                                </div>
+                            </div>
+                            <button class="sdh-new btn-shine" id="sdh-new-chat">+ Chat Baru</button>
+                        </div>
+                        <div class="sdh-decoration">✦ ✦ ✦</div>
+                        <div class="sdh-messages" id="sdh-messages">
+                            <div class="sdh-welcome" id="sdh-welcome">
+                                <div class="sdh-welcome-icon">
+                                    <img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo">
+                                </div>
+                                <h2>Assalamu'alaikum!</h2>
+                                <p>Selamat datang di Santri Darul Hikam AI. Silakan tanyakan apa saja seputar ilmu agama, fiqih, tahfidz, atau sains.</p>
+                                <div class="sdh-quote">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                            </div>
+                        </div>
+                        <div class="sdh-footer">
+                            <div class="sdh-input-area">
+                                <textarea id="sdh-input" placeholder="Tulis pertanyaan..." rows="1"></textarea>
+                                <button class="sdh-send btn-shine" id="sdh-send" title="Kirim">
+                                    <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="sdh-hint">Powered by Gemini AI • Darul Hikam</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN MENU (SINGLE CONTAINER, DIISI OLEH JS) -->
+            <div id="santri-page" class="santri-page hidden"></div>
+        </main>
+    </div>
+
+    <!-- Code Preview Modal (Pratinjau) -->
+    <div id="code-preview-modal" class="fixed inset-0 z-50 hidden flex-col bg-black/60 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white dark:bg-emerald-950 rounded-2xl w-full max-w-5xl mx-auto flex flex-col overflow-hidden border border-[#ffd873]/40 shadow-2xl" style="height:90vh;">
+            <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-stone-200 dark:border-emerald-800 shrink-0">
+                <h3 class="text-sm sm:text-base font-bold text-[#063d30] dark:text-[#ffe9a8] flex items-center gap-2">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>Pratinjau Kode</span>
+                    <span id="preview-lang" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#ffd873]/20 text-[#9a7837] dark:text-[#ffe9a8] border border-[#ffd873]/40"></span>
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="refreshCodePreview()" title="Muat ulang pratinjau" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-emerald-900 text-stone-600 dark:text-stone-300">
+                        <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="closeCodePreview()" title="Tutup" class="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-emerald-900 text-stone-600 dark:text-stone-300">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-[#f7f5ec] dark:bg-[#091512] overflow-hidden">
+                <iframe id="code-preview-frame" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-emerald-950 rounded-2xl max-w-md w-full p-6 border border-[#ffd873]/40 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-[#063d30] dark:text-[#ffe9a8]">Tentang Darul Hikam</h3>
+                <button onclick="closeInfoModal()" class="p-1 rounded-lg hover:bg-stone-100 dark:hover:bg-emerald-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-sm text-stone-600 dark:text-emerald-200/80 leading-relaxed mb-3">
+                <strong>SantriAI Darul Hikam</strong> adalah asisten AI islami yang dirancang untuk membantu santri dalam mempelajari ilmu agama, sains, dan literasi digital dengan nilai-nilai Islam.
+            </p>
+            <p class="font-arabic text-xl text-right text-[#9a7837] dark:text-[#ffe9a8] mt-3">المعهد الاسلامي السلفى دارالحكم</p>
+            <button onclick="closeInfoModal()" class="mt-5 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#087052] to-[#063d30] text-white text-sm font-semibold">Tutup</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+    /* ============================================================
+       GANTI alamat halaman menu di bawah ini.
+       Kosong = tampil catatan "belum diisi".
+    ============================================================ */
+    var SANTRI_PAGES = {
+      situs: {
+        icon: "globe", title: "Situs Resmi",
+        desc: "Website resmi Ma'had Darul Hikam.",
+        url: "https://ponpes.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka Situs Resmi"
+      },
+      daftar: {
+        icon: "clipboard-list", title: "Pendaftaran",
+        desc: "Pendaftaran santri baru Darul Hikam.",
+        url: "https://daftar.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka Form Pendaftaran"
+      },
+      dehatube: {
+        icon: "youtube", title: "DehaTube",
+        desc: "Video kajian dan kegiatan pesantren.",
+        url: "https://dehatube.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka DehaTube"
+      },
+      dehabook: {
+        icon: "book-marked", title: "DehaBook",
+        desc: "Perpustakaan kitab dan buku digital.",
+        url: "https://dehabook.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka DehaBook"
+      },
+      whatsdeha: {
+        icon: "message-circle", title: "WhatsDeha",
+        desc: "Hubungi admin atau gabung grup lewat WhatsApp.",
+        url: "https://whatsdeha.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka WhatsDeha"
+      },
+      playlist: {
+        icon: "list-music", title: "Playlist",
+        desc: "Kumpulan murottal, nasyid, dan kajian pilihan.",
+        url: "https://playlist.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka Playlist"
+      },
+      radio: {
+        icon: "radio", title: "Radio Darul Hikam",
+        desc: "Siaran kajian dan murottal langsung.",
+        url: "https://radio.darul-hikam.pages.dev/",
+        embed: true, btn: "Buka Radio"
+      }
+    };
+
+    (function() {
+        "use strict";
+        var STORAGE_KEY = "santriai_chat_sessions";
+        var API_TIMEOUT_MS = 35000;
+        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPEvodsHB2gaWcLNftnM4vqDfYF0JPKdbPYWMNAe_gmWr3NOtkJhn1g3KiJIYadgTDoQ/exec";
+
+        if (window.lucide) { lucide.createIcons(); }
+
+        var currentChatId = null;
+        var currentMode = "Umum";
+        var busy = false;
+        var isRecording = false;
+        var sidebarCollapsed = false;
+        var isClassicWidgetMode = false;
+        var lastFailedMain = null;
+        var lastFailedClassic = null;
+        var activeSantriPage = null;
+
+        var defaultSessions = [{
+            id: "chat-demo-1",
+            title: "Hukum Zakat Profesi & Saham Syariah",
+            group: "today",
+            mode: "Tanya Kitab & Fiqih",
+            messages: [
+                { role: "user", text: "Assalamu'alaikum, bagaimana pandangan fiqih kontemporer mengenai zakat profesi dan investasi saham syariah?" },
+                { role: "model", text: "Wa'alaikumussalam warahmatullahi wabarakatuh, sahabat santri.\n\n### 1. Zakat Profesi (Zakat Penghasilan)\nPara ulama kontemporer mengqiyaskan zakat profesi dengan **zakat hasil pertanian** dan **zakat emas/perak** (nisab setara 85 gram emas dengan kadar **2,5%**).\n\n<div class='arabic-text'>يَا أَيُّهَا الَّذِينَ آمَنُوا أَنفِقُوا مِن طَيِّبَاتِ مَا كَسَبْتُمْ</div>\n\n> *\"Wahai orang-orang yang beriman! Infakkanlah sebagian dari hasil usahamu yang baik-baik...\"* (QS. Al-Baqarah: 267)" }
+            ]
+        }];
+
+        var chatSessions = loadSessionsFromStorage();
+
+        function loadSessionsFromStorage() {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultSessions));
+        }
+        function saveSessionsToStorage() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chatSessions)); } catch (e) {}
+        }
+
+        function updateAllStatusIndicators(statusText) {
+            var el1 = document.getElementById("sidebar-ai-status");
+            var el2 = document.getElementById("sdh-status");
+            if (el1) el1.textContent = statusText;
+            if (el2) el2.textContent = statusText;
+        }
+
+        function setBusyState(value) {
+            busy = value;
+            var sendBtn = document.getElementById("send-btn");
+            var chatInput = document.getElementById("chat-input");
+            var sdhSend = document.getElementById("sdh-send");
+            var sdhInput = document.getElementById("sdh-input");
+            if (sendBtn) sendBtn.disabled = value;
+            if (chatInput) chatInput.disabled = value;
+            if (sdhSend) sdhSend.disabled = value;
+            if (sdhInput) sdhInput.disabled = value;
+            document.querySelectorAll(".ai-retry-btn").forEach(function(btn) { btn.disabled = value; });
+            updateAllStatusIndicators(value ? "● Gemini sedang berpikir..." : "● Gemini AI Online");
+        }
+
+        function getStamp() {
+            var d = new Date();
+            return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + "_" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+        }
+        function triggerDownloadBlob(blob, filename) {
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.href = url; link.download = filename;
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        }
+        function getCodeExtension(lang) {
+            var key = String(lang || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            var extMap = { html:"html", htm:"html", css:"css", scss:"scss", js:"js", javascript:"js", ts:"ts", typescript:"ts", json:"json", sql:"sql", py:"py", python:"py", xml:"xml", svg:"svg", sh:"sh", bash:"sh", php:"php", java:"java", c:"c", cpp:"cpp", go:"go", rs:"rs", rust:"rs", rb:"rb", ruby:"rb", md:"md", markdown:"md", yaml:"yaml", yml:"yml" };
+            return extMap[key] || "txt";
+        }
+        function downloadCodeSnippet(codeText, lang) {
+            var ext = getCodeExtension(lang);
+            var mimeMap = { html:"text/html;charset=utf-8", css:"text/css;charset=utf-8", js:"application/javascript;charset=utf-8", json:"application/json;charset=utf-8", xml:"application/xml;charset=utf-8", svg:"image/svg+xml;charset=utf-8" };
+            var mime = mimeMap[ext] || "text/plain;charset=utf-8";
+            triggerDownloadBlob(new Blob([String(codeText || "")], { type: mime }), "santriai-" + ext + "_" + getStamp() + "." + ext);
+            showToast("Kode diunduh sebagai ." + ext, "success");
+        }
+        function downloadFullAnswer(rawText, format) {
+            var stamp = getStamp();
+            if (format === "doc") {
+                var safeHtml = String(rawText || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+                var docContent = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Jawaban SantriAI Darul Hikam</title></head><body style="font-family:Arial,sans-serif;line-height:1.7;font-size:12pt;"><h3 style="color:#075b43;margin-bottom:6px;">Santri Darul Hikam AI</h3><hr style="border:0;border-top:1px solid #ffd873;margin-bottom:14px;"><div>' + safeHtml + '</div></body></html>';
+                triggerDownloadBlob(new Blob(["\ufeff", docContent], { type: "application/msword;charset=utf-8" }), "jawaban-santriai-darul-hikam_" + stamp + ".doc");
+                showToast("Jawaban diunduh sebagai file .DOC", "success");
+            } else {
+                var header = "Santri Darul Hikam AI\n====================================\n\n";
+                triggerDownloadBlob(new Blob([header + String(rawText || "")], { type: "text/plain;charset=utf-8" }), "jawaban-santriai-darul-hikam_" + stamp + ".txt");
+                showToast("Jawaban diunduh sebagai file .TXT", "success");
+            }
+        }
+        function parseCodeAndProse(rawText) {
+            var text = String(rawText || "");
+            var fenceRegex = /```([a-zA-Z0-9_+-]*)\r?\n([\s\S]*?)```/g;
+            var segments = []; var lastIndex = 0; var match;
+            while ((match = fenceRegex.exec(text)) !== null) {
+                if (match.index > lastIndex) {
+                    var prose = text.slice(lastIndex, match.index);
+                    if (prose.trim()) segments.push({ type: "prose", content: prose.trim() });
+                }
+                var lang = (match[1] || "kode").trim() || "kode";
+                var code = match[2].replace(/\r?\n$/, "");
+                segments.push({ type: "code", lang: lang, content: code });
+                lastIndex = fenceRegex.lastIndex;
+            }
+            if (lastIndex < text.length) {
+                var tail = text.slice(lastIndex);
+                if (tail.trim()) segments.push({ type: "prose", content: tail.trim() });
+            }
+            if (segments.length === 0 && text.trim()) segments.push({ type: "prose", content: text.trim() });
+            return segments;
+        }
+        function renderRichAnswerIntoContainer(containerEl, rawText) {
+            containerEl.innerHTML = "";
+            var segments = parseCodeAndProse(rawText);
+            segments.forEach(function(seg) {
+                if (seg.type === "prose") {
+                    var proseDiv = document.createElement("div");
+                    proseDiv.className = "mb-2 last:mb-0";
+                    proseDiv.innerHTML = window.marked ? marked.parse(seg.content) : escapeHtml(seg.content).replace(/\n/g, "<br>");
+                    enhanceArabicParagraphs(proseDiv);
+                    containerEl.appendChild(proseDiv);
+                } else if (seg.type === "code") {
+                    var ext = getCodeExtension(seg.lang);
+                    var card = document.createElement("div");
+                    card.className = "ai-code-card";
+                    var header = document.createElement("div");
+                    header.className = "ai-code-header";
+                    var langLabel = document.createElement("span");
+                    langLabel.className = "ai-code-lang";
+                    langLabel.textContent = seg.lang;
+                    var btns = document.createElement("div");
+                    btns.className = "ai-code-actions";
+
+                    var copyCodeBtn = document.createElement("button");
+                    copyCodeBtn.type = "button"; copyCodeBtn.className = "ai-code-btn"; copyCodeBtn.textContent = "📋 Salin";
+                    copyCodeBtn.addEventListener("click", function() { copyTextValue(seg.content, "Kode berhasil disalin!"); });
+
+                    var dlCodeBtn = document.createElement("button");
+                    dlCodeBtn.type = "button"; dlCodeBtn.className = "ai-code-btn"; dlCodeBtn.textContent = "⬇️ ." + ext.toUpperCase();
+                    dlCodeBtn.addEventListener("click", function() { downloadCodeSnippet(seg.content, seg.lang); });
+
+                    var previewCodeBtn = document.createElement("button");
+                    previewCodeBtn.type = "button"; previewCodeBtn.className = "ai-code-btn"; previewCodeBtn.textContent = "👁️ Pratinjau";
+                    previewCodeBtn.title = "Pratinjau hasil kode";
+                    previewCodeBtn.addEventListener("click", function() { openCodePreview(seg.content, seg.lang); });
+
+                    btns.appendChild(copyCodeBtn);
+                    if (ext === "html" || ext === "md") { btns.appendChild(previewCodeBtn); }
+                    btns.appendChild(dlCodeBtn);
+                    header.appendChild(langLabel);
+                    header.appendChild(btns);
+
+                    var pre = document.createElement("pre");
+                    pre.className = "ai-code-pre";
+                    pre.textContent = seg.content;
+
+                    card.appendChild(header);
+                    card.appendChild(pre);
+                    containerEl.appendChild(card);
+                }
+            });
+        }
+
+        function buildAnswerActionsBar(rawText) {
+            var bar = document.createElement("div");
+            bar.className = "ai-actions-menu";
+
+            var copyBtn = document.createElement("button");
+            copyBtn.type = "button"; copyBtn.className = "ai-action-btn"; copyBtn.title = "Salin Seluruh Jawaban";
+            copyBtn.innerHTML = '<i data-lucide="copy" class="w-3 h-3"></i><span>Salin</span>';
+            copyBtn.addEventListener("click", function() { copyTextValue(rawText, "Teks jawaban berhasil disalin!"); });
+
+            var txtBtn = document.createElement("button");
+            txtBtn.type = "button"; txtBtn.className = "ai-action-btn"; txtBtn.title = "Unduh sebagai .TXT"; txtBtn.textContent = "⬇️ .TXT";
+            txtBtn.addEventListener("click", function() { downloadFullAnswer(rawText, "txt"); });
+
+            var docBtn = document.createElement("button");
+            docBtn.type = "button"; docBtn.className = "ai-action-btn"; docBtn.title = "Unduh sebagai .DOC"; docBtn.textContent = "⬇️ .DOC";
+            docBtn.addEventListener("click", function() { downloadFullAnswer(rawText, "doc"); });
+
+            var shareBtn = document.createElement("button");
+            shareBtn.type = "button"; shareBtn.className = "ai-action-btn"; shareBtn.title = "Bagikan";
+            shareBtn.innerHTML = '<i data-lucide="share-2" class="w-3 h-3"></i><span>Bagikan</span>';
+            shareBtn.addEventListener("click", function() {
+                if (navigator.share) navigator.share({ title: "Jawaban Santri Darul Hikam AI", text: rawText }).catch(function() {});
+                else copyTextValue(rawText, "Teks jawaban disalin untuk dibagikan!");
+            });
+
+            var speakerBtn = document.createElement("button");
+            speakerBtn.type = "button"; speakerBtn.className = "ai-action-btn"; speakerBtn.title = "Dengarkan Suara";
+            speakerBtn.innerHTML = '<i data-lucide="volume-2" class="w-3 h-3"></i><span>Baca</span>';
+            speakerBtn.addEventListener("click", function() {
+                if ("speechSynthesis" in window) {
+                    window.speechSynthesis.cancel();
+                    var utterance = new SpeechSynthesisUtterance(rawText);
+                    utterance.lang = "id-ID";
+                    window.speechSynthesis.speak(utterance);
+                    showToast("Memutar suara jawaban AI...", "info");
+                } else showToast("Fitur suara tidak didukung browser ini.", "error");
+            });
+
+            bar.appendChild(copyBtn);
+            bar.appendChild(txtBtn);
+            bar.appendChild(docBtn);
+            bar.appendChild(shareBtn);
+            bar.appendChild(speakerBtn);
+            return bar;
+        }
+
+        function appendErrorRetryUI(targetContainer, errMessage, retryFn) {
+            var box = document.createElement("div");
+            box.className = "ai-error-box";
+            var msgSpan = document.createElement("span");
+            msgSpan.textContent = errMessage;
+            var retryBtn = document.createElement("button");
+            retryBtn.type = "button"; retryBtn.className = "ai-retry-btn"; retryBtn.textContent = "🔄 Coba Lagi"; retryBtn.disabled = busy;
+            retryBtn.addEventListener("click", retryFn);
+            box.appendChild(msgSpan); box.appendChild(retryBtn);
+            targetContainer.appendChild(box);
+        }
+
+        function callGeminiWithTimeout(promptToSend, onSuccess, onError) {
+            var controller = new AbortController();
+            var settled = false;
+            var timer = setTimeout(function() {
+                if (settled) return;
+                settled = true; controller.abort();
+                onError("Waktu habis (timeout) saat menghubungi server.");
+            }, API_TIMEOUT_MS);
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "callGemini", prompt: promptToSend }),
+                signal: controller.signal
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (settled) return;
+                settled = true; clearTimeout(timer);
+                if (data && data.error) { onError(data.error); return; }
+                onSuccess((data && (data.reply || data.text)) || "");
+            })
+            .catch(function(err) {
+                if (settled) return;
+                settled = true; clearTimeout(timer);
+                onError(err && err.message ? err.message : "Gagal menghubungi server.");
+            });
+        }
+
+        function executeMainGemini(promptToSend, currentSession, typingId, isRetry) {
+            setBusyState(true);
+            var activeTypingId = typingId || showTypingIndicator();
+            scrollToBottom();
+
+            callGeminiWithTimeout(promptToSend,
+                function(replyText) {
+                    removeTypingIndicator(activeTypingId);
+                    if (isRetry) { var oldErr = document.getElementById("main-error-row"); if (oldErr) oldErr.remove(); }
+                    lastFailedMain = null;
+                    currentSession.messages.push({ role: "model", text: replyText });
+                    saveSessionsToStorage();
+                    appendMessageToUI("model", replyText, true);
+                    setBusyState(false);
+                    var input = document.getElementById("chat-input");
+                    if (input && !input.disabled) input.focus();
+                },
+                function(errDetail) {
+                    removeTypingIndicator(activeTypingId);
+                    lastFailedMain = { promptToSend: promptToSend, session: currentSession };
+                    var messagesList = document.getElementById("messages-list");
+                    var prevErr = document.getElementById("main-error-row");
+                    if (prevErr) prevErr.remove();
+                    var errRow = document.createElement("div");
+                    errRow.id = "main-error-row";
+                    errRow.className = "flex items-start gap-2.5 sm:gap-4";
+                    var holder = document.createElement("div");
+                    holder.className = "flex-1 min-w-0 max-w-[92%] sm:max-w-[85%]";
+                    appendErrorRetryUI(holder, "Kesalahan: " + errDetail, function() {
+                        if (!busy && lastFailedMain) executeMainGemini(lastFailedMain.promptToSend, lastFailedMain.session, null, true);
+                    });
+                    errRow.appendChild(holder);
+                    messagesList.appendChild(errRow);
+                    scrollToBottom();
+                    setBusyState(false);
+                }
+            );
+        }
+
+        window.handleSendMessage = function() {
+            if (busy) return;
+            var input = document.getElementById("chat-input");
+            var rawPrompt = input.value.trim();
+            if (!rawPrompt) return;
+            if (rawPrompt.length > 2000) { showToast("Pesan maksimal 2.000 karakter.", "error"); return; }
+
+            input.value = ""; input.style.height = "auto";
+            updateCharCounter(0); removeAttachment();
+
+            document.getElementById("welcome-screen").classList.add("hidden");
+            var messagesList = document.getElementById("messages-list");
+            messagesList.classList.remove("hidden");
+
+            if (!currentChatId) {
+                var newId = "chat-" + Date.now();
+                var shortTitle = rawPrompt.length > 38 ? rawPrompt.substring(0, 38) + "..." : rawPrompt;
+                chatSessions.unshift({ id: newId, title: shortTitle, group: "today", mode: currentMode, messages: [] });
+                currentChatId = newId;
+                saveSessionsToStorage();
+                renderHistoryList();
+            }
+
+            var currentSession = chatSessions.find(function(c) { return c.id === currentChatId; });
+            currentSession.messages.push({ role: "user", text: rawPrompt });
+            saveSessionsToStorage();
+            appendMessageToUI("user", rawPrompt, true);
+
+            var promptToSend = rawPrompt;
+            if (currentMode && currentMode !== "Umum" && currentMode !== "Mode Widget Klasik") {
+                promptToSend = "[Konteks Majelis Santri Darul Hikam - " + currentMode + "]\n" + rawPrompt;
+            }
+
+            var typingId = showTypingIndicator();
+            executeMainGemini(promptToSend, currentSession, typingId, false);
+        };
+
+        function initClassicWidget() {
+            var root = document.getElementById("santridarulhikam-ai");
+            if (!root) return;
+            var sdhMessages = root.querySelector("#sdh-messages");
+            var sdhInput = root.querySelector("#sdh-input");
+            var sdhSend = root.querySelector("#sdh-send");
+            var sdhNewChat = root.querySelector("#sdh-new-chat");
+
+            function addClassicUserMessage(text) {
+                var welcome = root.querySelector("#sdh-welcome"); if (welcome) welcome.remove();
+                var row = document.createElement("div"); row.className = "sdh-msg user";
+                var bubble = document.createElement("div"); bubble.className = "sdh-bubble"; bubble.textContent = text;
+                row.appendChild(bubble); sdhMessages.appendChild(row);
+                sdhMessages.scrollTop = sdhMessages.scrollHeight;
+            }
+            function addClassicBotMessage(replyText) {
+                var welcome = root.querySelector("#sdh-welcome"); if (welcome) welcome.remove();
+                var row = document.createElement("div"); row.className = "sdh-msg";
+                var bubble = document.createElement("div"); bubble.className = "sdh-bubble";
+                var bodyWrap = document.createElement("div"); bodyWrap.className = "ai-answer-content";
+                renderRichAnswerIntoContainer(bodyWrap, replyText);
+                bubble.appendChild(bodyWrap);
+                bubble.appendChild(buildAnswerActionsBar(replyText));
+                row.appendChild(bubble); sdhMessages.appendChild(row);
+                if (window.lucide) lucide.createIcons();
+                sdhMessages.scrollTop = sdhMessages.scrollHeight;
+            }
+            function executeClassicRequest(prompt, sessionObj, isRetry) {
+                setBusyState(true);
+                callGeminiWithTimeout(prompt,
+                    function(replyText) {
+                        if (isRetry) { var prevErr = root.querySelector("#sdh-error-row"); if (prevErr) prevErr.remove(); }
+                        lastFailedClassic = null;
+                        addClassicBotMessage(replyText);
+                        sessionObj.messages.push({ role: "model", text: replyText });
+                        saveSessionsToStorage();
+                        setBusyState(false);
+                    },
+                    function(errDetail) {
+                        lastFailedClassic = { prompt: prompt, sessionObj: sessionObj };
+                        var prevErr = root.querySelector("#sdh-error-row"); if (prevErr) prevErr.remove();
+                        var errRow = document.createElement("div"); errRow.id = "sdh-error-row"; errRow.className = "sdh-msg";
+                        var wrap = document.createElement("div"); wrap.style.width = "100%";
+                        appendErrorRetryUI(wrap, "Kesalahan: " + errDetail, function() {
+                            if (!busy && lastFailedClassic) executeClassicRequest(lastFailedClassic.prompt, lastFailedClassic.sessionObj, true);
+                        });
+                        errRow.appendChild(wrap); sdhMessages.appendChild(errRow);
+                        sdhMessages.scrollTop = sdhMessages.scrollHeight;
+                        setBusyState(false);
+                    }
+                );
+            }
+            function sendClassicMessage() {
+                var prompt = sdhInput.value.trim(); if (!prompt || busy) return;
+                addClassicUserMessage(prompt);
+                sdhInput.value = ""; sdhInput.style.height = "42px";
+                var sessionId = "classic-" + Date.now();
+                var shortTitle = prompt.length > 36 ? prompt.substring(0, 36) + "..." : prompt;
+                var sessionObj = { id: sessionId, title: shortTitle, group: "today", mode: "Mode Widget Klasik", messages: [{ role: "user", text: prompt }] };
+                chatSessions.unshift(sessionObj); saveSessionsToStorage(); renderHistoryList();
+                executeClassicRequest(prompt, sessionObj, false);
+            }
+            sdhSend.addEventListener("click", sendClassicMessage);
+            sdhInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendClassicMessage(); } });
+            sdhInput.addEventListener("input", function() { this.style.height = "42px"; this.style.height = Math.min(this.scrollHeight, 120) + "px"; });
+            sdhNewChat.addEventListener("click", function() {
+                if (busy) return;
+                lastFailedClassic = null;
+                sdhMessages.innerHTML = '<div class="sdh-welcome" id="sdh-welcome"><div class="sdh-welcome-icon"><img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo"></div><h2>Assalamu\'alaikum!</h2><p>Percakapan baru dimulai.</p><div class="sdh-quote">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div></div>';
+                sdhInput.value = "";
+            });
+        }
+
+        window.toggleSantriClassicMode = function() {
+            isClassicWidgetMode = !isClassicWidgetMode;
+            var mainView = document.getElementById("main-chatgpt-view");
+            var classicView = document.getElementById("santridarulhikam-classic-view");
+            var toggleLabel = document.getElementById("widget-toggle-label");
+            if (isClassicWidgetMode) {
+                mainView.classList.add("hidden");
+                classicView.classList.remove("hidden");
+                toggleLabel.textContent = "Tampilan Penuh";
+                currentMode = "Mode Widget Klasik";
+                document.getElementById("active-mode-text").textContent = currentMode;
+            } else {
+                classicView.classList.add("hidden");
+                mainView.classList.remove("hidden");
+                toggleLabel.textContent = "Widget Klasik";
+                currentMode = "Umum";
+                document.getElementById("active-mode-text").textContent = currentMode;
+            }
+            if (window.innerWidth < 768) toggleMobileSidebar(false);
+        };
+
+        function enhanceArabicParagraphs(container) {
+            var arabicRegex = /[\u0600-\u06FF]/;
+            container.querySelectorAll("p").forEach(function(p) {
+                var txt = p.textContent.trim();
+                if (txt.length > 0 && arabicRegex.test(txt.charAt(0))) p.setAttribute("dir", "rtl");
+            });
+        }
+        function copyTextValue(rawText, toastMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(rawText).then(function() { showToast(toastMsg || "Teks berhasil disalin!", "success"); }).catch(function() { fallbackCopyText(rawText, toastMsg); });
+            } else fallbackCopyText(rawText, toastMsg);
+        }
+        function fallbackCopyText(rawText, toastMsg) {
+            var temp = document.createElement("textarea");
+            temp.value = rawText; temp.style.position = "fixed"; temp.style.left = "-9999px";
+            document.body.appendChild(temp); temp.select();
+            try { document.execCommand("copy"); showToast(toastMsg || "Teks berhasil disalin!", "success"); }
+            catch (e) { showToast("Gagal menyalin teks.", "error"); }
+            temp.remove();
+        }
+
+        function appendMessageToUI(role, text, animate) {
+            var messagesList = document.getElementById("messages-list");
+            var msgId = "msg-" + Date.now() + Math.random().toString(36).substring(2, 6);
+
+            if (role === "user") {
+                messagesList.insertAdjacentHTML("beforeend", '<div class="flex justify-end items-start gap-2.5 sm:gap-3"><div class="max-w-[92%] sm:max-w-[78%] bg-[#075b43] dark:bg-emerald-700 text-white px-4 py-3 rounded-2xl rounded-tr-xs shadow-xs text-sm sm:text-[15px] leading-relaxed">' + escapeHtml(text).replace(/\n/g, "<br>") + '</div><div class="w-8 h-8 rounded-full bg-[#ffd873] text-emerald-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">SD</div></div>');
+            } else {
+                var row = document.createElement("div");
+                row.id = msgId; row.className = "flex items-start gap-2.5 sm:gap-4 group";
+
+                var avatar = document.createElement("div");
+                avatar.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#087052] to-[#063d30] text-[#ffe9a8] border border-[#ffd873]/50 flex items-center justify-center shrink-0 mt-0.5 overflow-hidden";
+                avatar.innerHTML = '<img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover">';
+
+                var col = document.createElement("div");
+                col.className = "flex-1 min-w-0 max-w-[92%] sm:max-w-[85%]";
+
+                var meta = document.createElement("div");
+                meta.className = "flex items-center gap-2 mb-1";
+                meta.innerHTML = '<span class="text-xs font-bold text-[#063d30] dark:text-[#ffe9a8]">Santri Darul Hikam AI</span><span class="text-[10px] px-1.5 py-0.2 rounded bg-stone-200/70 dark:bg-emerald-900/70 text-stone-600 dark:text-emerald-300">' + escapeHtml(currentMode) + '</span>';
+
+                var card = document.createElement("div");
+                card.className = "markdown-body text-sm sm:text-[15px] text-stone-800 dark:text-stone-100 bg-white/95 dark:bg-[#0d211c]/95 border border-[#e2e5d9] dark:border-emerald-800/60 p-4 rounded-2xl rounded-tl-xs shadow-2xs";
+
+                var answerContent = document.createElement("div");
+                answerContent.className = "ai-answer-content";
+                renderRichAnswerIntoContainer(answerContent, text);
+
+                card.appendChild(answerContent);
+                card.appendChild(buildAnswerActionsBar(text));
+                col.appendChild(meta);
+                col.appendChild(card);
+                row.appendChild(avatar);
+                row.appendChild(col);
+                messagesList.appendChild(row);
+            }
+            if (window.lucide) lucide.createIcons();
+            if (animate) scrollToBottom();
+        }
+
+        function renderHistoryList(filterQuery) {
+            filterQuery = filterQuery || "";
+            var todayContainer = document.getElementById("history-today");
+            var weekContainer = document.getElementById("history-week");
+            todayContainer.innerHTML = ""; weekContainer.innerHTML = "";
+            chatSessions.filter(function(chat) { return chat.title.toLowerCase().includes(filterQuery.toLowerCase()); }).forEach(function(chat) {
+                var isActive = chat.id === currentChatId;
+                var itemHtml = '<div onclick="loadChat(\'' + chat.id + '\')" class="group flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer text-xs transition-colors ' + (isActive ? 'bg-emerald-800/90 text-white font-medium border border-[#ffd873]/40' : 'text-emerald-100/80 hover:bg-emerald-800/50 hover:text-white') + '"><div class="flex items-center gap-2 min-w-0"><i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ' + (isActive ? 'text-[#ffe9a8]' : 'text-emerald-400/70') + '"></i><span class="truncate">' + escapeHtml(chat.title) + '</span></div><button onclick="deleteChat(event, \'' + chat.id + '\')" title="Hapus" class="p-1 hover:text-rose-400 rounded"><i data-lucide="trash-2" class="w-3 h-3"></i></button></div>';
+                if (chat.group === "today") todayContainer.insertAdjacentHTML("beforeend", itemHtml);
+                else weekContainer.insertAdjacentHTML("beforeend", itemHtml);
+            });
+            if (todayContainer.innerHTML === "") todayContainer.innerHTML = '<p class="px-2.5 py-1 text-[11px] text-emerald-400/50 italic">Belum ada obrolan</p>';
+            if (weekContainer.innerHTML === "") weekContainer.innerHTML = '<p class="px-2.5 py-1 text-[11px] text-emerald-400/50 italic">Tidak ada riwayat</p>';
+            if (window.lucide) lucide.createIcons();
+        }
+        window.filterChatHistory = function(q) { renderHistoryList(q); };
+
+        window.startNewChat = function() {
+            if (busy) return;
+            if (isClassicWidgetMode) toggleSantriClassicMode();
+            currentChatId = null; lastFailedMain = null;
+            document.getElementById("welcome-screen").classList.remove("hidden");
+            document.getElementById("messages-list").classList.add("hidden");
+            document.getElementById("messages-list").innerHTML = "";
+            updateAllStatusIndicators("● Percakapan baru");
+            renderHistoryList();
+            if (window.innerWidth < 768) toggleMobileSidebar(false);
+        };
+
+        window.loadChat = function(chatId) {
+            if (busy) return;
+            var chat = chatSessions.find(function(c) { return c.id === chatId; });
+            if (!chat) return;
+            if (isClassicWidgetMode) toggleSantriClassicMode();
+            currentChatId = chat.id; lastFailedMain = null;
+            currentMode = chat.mode || "Umum";
+            document.getElementById("active-mode-text").textContent = currentMode;
+            document.getElementById("welcome-screen").classList.add("hidden");
+            var messagesList = document.getElementById("messages-list");
+            messagesList.classList.remove("hidden"); messagesList.innerHTML = "";
+            chat.messages.forEach(function(msg) { appendMessageToUI(msg.role, msg.text, false); });
+            renderHistoryList(); scrollToBottom();
+            if (window.innerWidth < 768) toggleMobileSidebar(false);
+        };
+
+        window.deleteChat = function(event, chatId) {
+            event.stopPropagation();
+            chatSessions = chatSessions.filter(function(c) { return c.id !== chatId; });
+            saveSessionsToStorage();
+            if (currentChatId === chatId) startNewChat(); else renderHistoryList();
+            showToast("Riwayat obrolan dihapus", "info");
+        };
+
+        window.clearAllHistory = function() {
+            chatSessions = [];
+            saveSessionsToStorage();
+            document.getElementById("profile-popover").classList.add("hidden");
+            startNewChat();
+            showToast("Seluruh riwayat dibersihkan", "info");
+        };
+
+        window.sendSuggestedPrompt = function(txt) {
+            var input = document.getElementById("chat-input");
+            input.value = txt; updateCharCounter(txt.length);
+            handleSendMessage();
+        };
+        window.handleInputKeydown = function(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSendMessage(); } };
+        window.autoResizeTextarea = function(ta) { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; updateCharCounter(ta.value.length); };
+        function updateCharCounter(len) { var c = document.getElementById("char-counter"); if (c) c.textContent = len + " / 2.000"; }
+
+        function showTypingIndicator() {
+            var messagesList = document.getElementById("messages-list");
+            var id = "typing-" + Date.now();
+            messagesList.insertAdjacentHTML("beforeend", '<div id="' + id + '" class="flex items-start gap-3 sm:gap-4"><div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#087052] to-[#063d30] text-[#ffe9a8] border border-[#ffd873]/50 flex items-center justify-center shrink-0 overflow-hidden"><img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover"></div><div class="bg-white/95 dark:bg-[#0d211c]/95 border border-[#e2e5d9] dark:border-emerald-800/60 px-4 py-3.5 rounded-2xl rounded-tl-xs flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#075b43] dark:bg-[#ffe9a8] animate-pulse"></span><span class="text-xs text-[#547466] dark:text-emerald-300/80 ml-1">Gemini sedang berpikir...</span></div></div>');
+            return id;
+        }
+        function removeTypingIndicator(id) { var el = document.getElementById(id); if (el) el.remove(); }
+        function scrollToBottom() { var c = document.getElementById("chat-scroll-container"); if (c) c.scrollTop = c.scrollHeight; }
+
+        window.toggleSidebar = function() {
+            var sidebar = document.getElementById("sidebar");
+            var backdrop = document.getElementById("sidebar-backdrop");
+            if (window.innerWidth < 768) {
+                if (sidebar.classList.contains("-translate-x-full")) { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); }
+                else { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); }
+            } else {
+                sidebarCollapsed = !sidebarCollapsed;
+                sidebar.classList.toggle("hidden", sidebarCollapsed);
+            }
+        };
+        window.toggleMobileSidebar = function(show) {
+            var sidebar = document.getElementById("sidebar");
+            var backdrop = document.getElementById("sidebar-backdrop");
+            sidebar.classList.toggle("-translate-x-full", !show);
+            backdrop.classList.toggle("hidden", !show);
+        };
+        window.shareCurrentChat = function() {
+            var chat = chatSessions.find(function(c) { return c.id === currentChatId; });
+            var text = chat ? chat.messages.map(function(m) { return (m.role === "user" ? "👤 " : "🤖 ") + m.text; }).join("\n\n") : "Belum ada percakapan.";
+            copyTextValue(text, "Info diskusi disalin ke clipboard!");
+        };
+
+        window.handleFileUpload = function(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById("attachment-name").textContent = input.files[0].name;
+                document.getElementById("attachment-preview").classList.remove("hidden");
+                showToast("File dilampirkan: " + input.files[0].name, "success");
+            }
+        };
+        window.removeAttachment = function() {
+            document.getElementById("attachment-preview").classList.add("hidden");
+            document.getElementById("hidden-file-input").value = "";
+        };
+
+        window.toggleVoiceSimulation = function() {
+            var micBtn = document.getElementById("mic-btn");
+            var input = document.getElementById("chat-input");
+            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { showToast("Browser tidak mendukung input suara. Gunakan Chrome/Edge.", "error"); return; }
+            if (isRecording) {
+                if (window.__activeRecognition) window.__activeRecognition.stop();
+                isRecording = false;
+                if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-600", "bg-rose-900/40");
+                showToast("Rekaman dihentikan.", "info");
+                return;
+            }
+            var recognition = new SR();
+            window.__activeRecognition = recognition;
+            recognition.lang = 'id-ID'; recognition.interimResults = false; recognition.maxAlternatives = 1;
+            isRecording = true;
+            if (micBtn) micBtn.classList.add("bg-rose-100", "text-rose-600", "bg-rose-900/40");
+            showToast("🎤 Mendengarkan... silakan bicara", "info");
+            recognition.onresult = function(event) {
+                var transcript = event.results[0][0].transcript;
+                input.value += (input.value ? " " : "") + transcript;
+                autoResizeTextarea(input);
+                isRecording = false;
+                if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-600", "bg-rose-900/40");
+                showToast("Suara dikenali ✅", "success");
+            };
+            recognition.onerror = function(e) { isRecording = false; if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-600", "bg-rose-900/40"); showToast("Error mic: " + e.error, "error"); };
+            recognition.onend = function() { isRecording = false; if (micBtn) micBtn.classList.remove("bg-rose-100", "text-rose-600", "bg-rose-900/40"); };
+            try { recognition.start(); } catch (e) { showToast("Gagal memulai mic.", "error"); isRecording = false; }
+        };
+
+        window.toggleProfileMenu = function() { document.getElementById("profile-popover").classList.toggle("hidden"); };
+        window.toggleTheme = function() {
+            var isDark = document.documentElement.classList.toggle("dark");
+            document.getElementById("theme-label").textContent = isDark ? "Mode Terang (Light)" : "Mode Gelap (Dark)";
+            document.getElementById("profile-popover").classList.add("hidden");
+        };
+        window.openInfoModal = function() {
+            document.getElementById("profile-popover").classList.add("hidden");
+            var m = document.getElementById("info-modal");
+            m.classList.remove("hidden"); m.classList.add("flex");
+        };
+        window.closeInfoModal = function() {
+            var m = document.getElementById("info-modal");
+            m.classList.add("hidden"); m.classList.remove("flex");
+        };
+        function showToast(message, type) {
+            var container = document.getElementById("toast-container");
+            var toast = document.createElement("div");
+            toast.className = "pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#042f24] text-white text-xs font-medium shadow-lg border border-[#ffd873]/70";
+            toast.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#ffd873]"></span><span>' + escapeHtml(message) + '</span>';
+            container.appendChild(toast);
+            setTimeout(function() { toast.style.opacity = "0"; setTimeout(function() { toast.remove(); }, 300); }, 3000);
+        }
+        function escapeHtml(unsafe) {
+            return String(unsafe).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); startNewChat(); }
+        });
+
+        /* ============================================================
+           MENU SANTRI: GENERATE DARI SANTRI_PAGES
+        ============================================================ */
+        function renderSantriMenu() {
+            var container = document.getElementById("santri-modes-list");
+            if (!container) return;
+            container.innerHTML = "";
+            Object.keys(SANTRI_PAGES).forEach(function(key) {
+                var item = SANTRI_PAGES[key];
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.setAttribute("data-page", key);
+                btn.className = "page-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-emerald-100 hover:bg-emerald-800/60 transition-colors";
+                btn.innerHTML =
+                    '<span class="w-7 h-7 rounded-lg bg-amber-500/15 text-[#ffe9a8] flex items-center justify-center shrink-0 border border-[#ffd873]/30">' +
+                        '<i data-lucide="' + escapeHtml(item.icon || "globe") + '" class="w-3.5 h-3.5"></i>' +
+                    '</span>' +
+                    '<div class="truncate">' +
+                        '<div class="truncate text-stone-100">' + escapeHtml(item.title || key) + '</div>' +
+                        '<div class="text-[10px] text-emerald-400/80 truncate">' + escapeHtml(item.desc || "") + '</div>' +
+                    '</div>';
+                btn.addEventListener("click", function() { openSantriPage(key); });
+                container.appendChild(btn);
+            });
+
+            /* Tombol Mode Widget Klasik ditambahkan di akhir */
+            var classic = document.createElement("button");
+            classic.type = "button";
+            classic.setAttribute("data-mode", "classic-widget");
+            classic.id = "btn-classic-widget";
+            classic.className = "mode-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-emerald-100 hover:bg-emerald-800/60 transition-colors";
+            classic.innerHTML =
+                '<span class="w-7 h-7 rounded-lg bg-[#ffd873]/20 text-[#ffe9a8] flex items-center justify-center shrink-0 border border-[#ffd873]/40 font-bold text-sm overflow-hidden">' +
+                    '<img src="https://i.ibb.co.com/6cPCNM3q/logo.png" alt="Logo" class="w-full h-full object-cover">' +
+                '</span>' +
+                '<div class="truncate">' +
+                    '<div class="truncate text-[#ffe9a8] font-semibold">Mode Widget Klasik</div>' +
+                    '<div class="text-[10px] text-emerald-300/80 truncate">Tampilan kotak ringkas santri</div>' +
+                '</div>';
+            classic.addEventListener("click", function() { toggleSantriClassicMode(); });
+            container.appendChild(classic);
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* ============================================================
+           BUKA / TUTUP HALAMAN MENU SANTRI
+        ============================================================ */
+        window.openSantriPage = function(key) {
+            var item = SANTRI_PAGES[key];
+            if (!item) return;
+
+            activeSantriPage = key;
+
+            if (isClassicWidgetMode) toggleSantriClassicMode();
+
+            var mc = document.getElementById("main-chatgpt-view");
+            var cv = document.getElementById("santridarulhikam-classic-view");
+            var pageView = document.getElementById("santri-page");
+            if (mc) mc.classList.add("hidden");
+            if (cv) cv.classList.add("hidden");
+            pageView.classList.remove("hidden");
+            pageView.classList.add("active");
+
+            var cleanUrl = String(item.url || "").trim();
+            var html = "";
+
+            if (!cleanUrl) {
+                html =
+                    '<div class="santri-page-empty">' +
+                        '<div style="font-size:40px;margin-bottom:10px;">' + escapeHtml(item.icon || "📌") + '</div>' +
+                        '<h4 style="font-size:18px;margin-bottom:6px;">' + escapeHtml(item.title || key) + ' — Belum Diisi</h4>' +
+                        '<p style="color:#6b7280;font-size:14px;line-height:1.6;margin-bottom:16px;">Alamat halaman untuk menu <b>' + escapeHtml(item.title || key) + '</b> belum diisi pada <code>SANTRI_PAGES</code>.</p>' +
+                        '<button type="button" class="btn-kembali" onclick="closeSantriPage()">← Kembali ke Chat</button>' +
+                    '</div>';
+            } else if (item.embed) {
+                html =
+                    '<div class="santri-page-float">' +
+                        '<a href="' + escapeHtml(cleanUrl) + '" target="_blank" rel="noopener" class="btn-buka-tab">' + escapeHtml(item.btn || "Buka Tab Baru") + ' ↗</a>' +
+                        '<button type="button" class="btn-kembali" onclick="closeSantriPage()">✕ Tutup</button>' +
+                    '</div>' +
+                    '<iframe class="santri-page-frame" src="' + escapeHtml(cleanUrl) + '" title="' + escapeHtml(item.title || key) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+            } else {
+                html =
+                    '<div class="santri-page-empty">' +
+                        '<div style="font-size:40px;margin-bottom:10px;">' + escapeHtml(item.icon || "🌐") + '</div>' +
+                        '<h4 style="font-size:18px;margin-bottom:6px;">' + escapeHtml(item.title || key) + '</h4>' +
+                        '<p style="color:#6b7280;font-size:14px;line-height:1.6;margin-bottom:16px;">' + escapeHtml(item.desc || "") + '</p>' +
+                        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+                            '<a href="' + escapeHtml(cleanUrl) + '" target="_blank" rel="noopener" class="btn-buka-tab" style="background:#087052;color:#fff;border:1px solid #ffd873;padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">' + escapeHtml(item.btn || "Buka Situs") + ' ↗</a>' +
+                            '<button type="button" class="btn-kembali" onclick="closeSantriPage()">← Kembali ke Chat</button>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            pageView.innerHTML = html;
+
+            if (window.lucide) lucide.createIcons();
+            if (window.innerWidth < 768 && typeof toggleMobileSidebar === "function") toggleMobileSidebar(false);
+        };
+
+        window.closeSantriPage = function() {
+            activeSantriPage = null;
+            var pageView = document.getElementById("santri-page");
+            pageView.classList.remove("active");
+            pageView.classList.add("hidden");
+            pageView.innerHTML = "";
+            var mc = document.getElementById("main-chatgpt-view");
+            if (mc) mc.classList.remove("hidden");
+        };
+
+        var __previewHtml = "";
+        window.openCodePreview = function(codeText, lang) {
+            var modal = document.getElementById("code-preview-modal");
+            var frame = document.getElementById("code-preview-frame");
+            var langEl = document.getElementById("preview-lang");
+            var __lang = String(lang || "html").toLowerCase();
+            if (__lang === "md" || __lang === "markdown") {
+                var mdBody = window.marked ? marked.parse(String(codeText || "")) : String(codeText || "");
+                __previewHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{font-family:\'Plus Jakarta Sans\',Arial,sans-serif;line-height:1.75;color:#e7e5e4;background:#091512;max-width:820px;margin:0 auto;padding:24px;}h1,h2,h3,h4{color:#ffe9a8;}a{color:#34d399;}table{border-collapse:collapse;width:100%;color:#e7e5e4;}th,td{border:1px solid #065f46;padding:8px 10px;}th{background:#063d30;color:#ffe9a8;}code{background:rgba(16,185,129,.16);color:#a7f3d0;padding:2px 5px;border-radius:4px;}pre{background:#0c201b;color:#e8f5ed;border:1px solid #065f46;padding:14px;border-radius:8px;overflow-x:auto;}blockquote{border-left:3px solid #ffd873;background:rgba(217,182,111,.08);color:#a7f3d0;padding:8px 14px;margin:12px 0;font-style:italic;border-radius:0 6px 6px 0;}</style></head><body>' + mdBody + '</body></html>';
+                if (langEl) langEl.textContent = "markdown";
+            } else {
+                __previewHtml = String(codeText || "");
+                if (langEl) langEl.textContent = lang || "html";
+            }
+            if (frame) frame.srcdoc = __previewHtml;
+            modal.classList.remove("hidden"); modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        };
+        window.closeCodePreview = function() {
+            var modal = document.getElementById("code-preview-modal");
+            modal.classList.add("hidden"); modal.classList.remove("flex");
+            var frame = document.getElementById("code-preview-frame");
+            if (frame) frame.srcdoc = "";
+        };
+        window.refreshCodePreview = function() {
+            var frame = document.getElementById("code-preview-frame");
+            if (frame) frame.srcdoc = __previewHtml;
+            showToast("Pratinjau dimuat ulang", "info");
+        };
+
+        window.addEventListener("DOMContentLoaded", function() {
+            renderSantriMenu();
+            renderHistoryList();
+            initClassicWidget();
+            if (window.lucide) lucide.createIcons();
+        });
+    })();
+    </script>
+</body>
+</html>
